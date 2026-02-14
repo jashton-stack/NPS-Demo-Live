@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# SPA fallback - route all paths to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables (set these in Netlify dashboard for production)
+# GHL_API_KEY = "your-api-key"
+# GHL_LOCATION_ID = "your-location-id"
+
+[build.environment]
+  NODE_VERSION = "18"
