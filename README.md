@@ -48,7 +48,7 @@ nps-website/
    - Build command: `npm run build`
    - Publish directory: `dist`
 4. **Set environment variables** in Site Settings → Environment Variables:
-   - `GHL_API_KEY` = `pit-dd676878-e14a-4fed-b253-6fce85c5686d`
+   - `GHL_API_KEY` = `<your-private-integration-token>`
    - `GHL_LOCATION_ID` = `tlHhUo40JX0SwVD1xPZ2`
 5. Deploy!
 
