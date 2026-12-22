@@ -21,7 +21,15 @@ export const handler = async (event) => {
   }
 
   // GHL credentials (set these as Netlify environment variables in production)
-  const GHL_API_KEY = process.env.GHL_API_KEY || 'pit-dd676878-e14a-4fed-b253-6fce85c5686d';
+  const GHL_API_KEY = process.env.GHL_API_KEY?.trim();
+  if (!GHL_API_KEY) {
+    console.error('Missing GHL_API_KEY configuration');
+    return {
+      statusCode: 503,
+      headers,
+      body: JSON.stringify({ error: 'Contact service unavailable' }),
+    };
+  }
   const GHL_LOCATION_ID = process.env.GHL_LOCATION_ID || 'tlHhUo40JX0SwVD1xPZ2';
   const GHL_API_BASE = 'https://services.leadconnectorhq.com';
 
